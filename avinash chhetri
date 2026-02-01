@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Kuchupuchu 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,182,193,0.25), transparent 60%);
+    pointer-events: none;
+}
+
+.container {
+    padding: 50px 20px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    color: #ff4d88;
+}
+
+.question {
+    font-size: 1.8rem;
+    color: #cc3366;
+    margin: 20px 0;
+}
+
+.message {
+    max-width: 720px;
+    margin: 30px auto;
+    font-size: 1.15rem;
+    color: #663344;
+    line-height: 1.7;
+    background: rgba(255,255,255,0.6);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 135, 0.2);
+}
+
+.buttons {
+    margin-top: 35px;
+    position: relative;
+}
+
+button {
+    padding: 15px 45px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    margin: 12px;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: linear-gradient(135deg, #ff5fa2, #ff8ac7);
+    color: white;
+    box-shadow: 0 8px 25px rgba(255, 95, 162, 0.4);
+}
+
+#yesBtn:hover { transform: scale(1.12); }
+
+#noBtn {
+    background: #aaa;
+    color: white;
+    position: absolute;
+}
+
+/* gallery */
+.gallery {
+    margin-top: 50px;
+}
+
+.gallery img {
+    width: 130px;
+    margin: 12px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.gallery img:hover { transform: scale(1.1); }
+
+/* floating */
+.floating {
+    position: fixed;
+    top: -40px;
+    font-size: 28px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* kiss */
+.kiss {
+    position: fixed;
+    font-size: 35px;
+    animation: pop 1.5s ease forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.4); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Labon Ko Audio -->
+<audio id="labonKo">
+    <source src="https://docs.google.com/uc?export=download&id=1g8e8uO5ZkZx1l3pE1zVQz1k9v0yYJ7qU" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>💖 Kuchupuchu 💖</h1>
+
+    <div class="question">
+        Will you be my Valentine? 🌹
+    </div>
+
+    <div class="message">
+        I know baby we don’t have pictures together,  
+        but we’ll surely click and make cute memories together my Kuchupuchu.  
+        <br><br>
+        You are the best thing that has happened to me 💕
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">YES 💘</button>
+        <button id="noBtn">NO 🙈</button>
+    </div>
+
+    <div class="gallery">
+        <!-- Bubu Dudu -->
+        <img src="https://i.pinimg.com/564x/42/50/87/4250877f8c6f9b56a6c62d63a9e2b6f1.jpg">
+        <img src="https://i.pinimg.com/564x/9f/8b/60/9f8b603a77dfd2e6e1f5c5c7c1c6e3e7.jpg">
+        <img src="https://i.pinimg.com/564x/7a/9e/27/7a9e27b2ff5e3f6b98b76d7a7cbb3c9a.jpg">
+        <img src="https://i.pinimg.com/564x/3f/94/60/3f9460d88a4ef06c1f99b9df4f3d0d53.jpg">
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const song = document.getElementById("labonKo");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function yesClicked() {
+
+
+    // floating hearts & roses
+    for (let i = 0; i < 50; i++) {
+        let el = document.createElement("div");
+        el.className = "floating";
+        el.innerHTML = Math.random() > 0.5 ? "💖" : "🌹";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+    }
+
+    // kiss animation 💋
+    for (let i = 0; i < 8; i++) {
+        let kiss = document.createElement("div");
+        kiss.className = "kiss";
+        kiss.innerHTML = "💋";
+        kiss.style.left = Math.random() * 100 + "vw";
+        kiss.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 1500);
+    }
+
+    setTimeout(() => {
+        alert("I love you endlessly, my Kuchupuchu 💖💋");
+    }, 600);
+}
+</script>
+
+</body>
+</html>
